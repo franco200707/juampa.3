@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Fotos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe4f0; /* rosita claro */
+      text-align: center;
+      margin: 0;
+      padding: 50px;
+    }
+    #galeria {
+      display: none; /* al inicio no se ven */
+      margin-top: 20px;
+    }
+    img {
+      width: 250px;
+      margin: 10px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #ff66b2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e0559f;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="mostrarFotos()">Ver fotos</button>
+
+  <div id="galeria">
+    <img src="Imagenes/imagen1.jpeg" alt="foto 1">  
+    <img src="Imagenes/imagen2.jpeg" alt="foto 2">    
+    <img src="Imagenes/imagen3.jpeg" alt="foto 3"> 
+    <img src="Imagenes/imagen4.jpeg" alt="foto 4"> 
+    <img src="Imagenes/imagen5.jpeg" alt="foto 5"> 
+    <img src="Imagenes/imagen6.jpeg" alt="foto 6"> 
+    <img src="Imagenes/imagen7.jpeg" alt="foto 7"> 
+    <img src="Imagenes/imagen8.jpeg" alt="foto 8"> 
+    <img src="Imagenes/imagen9.jpeg" alt="foto 9"> 
+    <img src="Imagenes/imagen10.jpeg" alt="foto 10"> 
+    <img src="Imagenes/imagen11.jpeg" alt="foto 11"> 
+    <img src="Imagenes/imagen12.jpeg" alt="foto 12"> 
+    <img src="Imagenes/imagen13.jpeg" alt="foto 13"> 
+    <img src="Imagenes/imagen14.jpeg" alt="foto 14"> 
+    <img src="Imagenes/imagen15.jpeg" alt="foto 15"> 
+    <img src="Imagenes/imagen16.jpeg" alt="foto 16"> 
+
+  </div>
+
+  <script>
+    function mostrarFotos() {
+      document.getElementById("galeria").style.display = "block";
+    }
+  </script>
+</body>
+</html>

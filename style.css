@@ -1,0 +1,138 @@
+body {
+  background-color: #ffe4e1;
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.feliz-cumple {
+  position: absolute;
+  top: 82%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  font-weight: bold;
+  color: hotpink;
+}
+
+.torta {
+  position: absolute;
+  top: 45%; /* más arriba para dejar lugar al botón */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+/* capas bizcochuelo */
+.biscochuelo,
+.biscochiquito {
+  width: 140px;
+  margin: 0;
+  border-radius: 3px;
+  transform: translateY(-220px);
+  opacity: 0;
+  animation: caer 700ms cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.biscochuelo { height: 15px; background-color: #ad6704; }
+.biscochiquito { height: 6px; background-color: #6f3808; }
+
+@keyframes caer {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* delays */
+.b1 { animation-delay: 0.2s; }
+.b2 { animation-delay: 0.4s; }
+.b3 { animation-delay: 0.6s; }
+.b4 { animation-delay: 0.8s; }
+.b5 { animation-delay: 1s; }
+
+/* Crema rebalsando que cubre parte del bizcochuelo */
+.crema {
+  position: absolute;
+  top: -1px;
+  width: 143px;
+  height: 13px;
+  background: #fff;
+  opacity: 0;
+  animation: caer 700ms cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay: 1.2s;
+  z-index: 1;
+  clip-path: polygon(
+    0% 0%, 100% 0%,
+    100% 70%, 85% 85%, 70% 70%,
+    55% 90%, 40% 70%,
+    25% 85%, 10% 70%,
+    0% 85%
+  );
+}
+
+/* Vela */
+.vela {
+  position: absolute;
+  top: -42px;
+  width: 15px;
+  height: 40px;
+  background: white;
+  border: 0.6px solid #999;
+
+  transform: translateY(-220px);
+  opacity: 0;
+  animation: caer 700ms cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay: 1.8s;
+  z-index: 2;
+}
+
+/* Fuego */
+.fuego {
+  position: absolute;
+  top: -32.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 30px;
+  background: radial-gradient(ellipse at center, yellow 40%, orange 70%, red 100%);
+  border-radius: 50%;
+
+  opacity: 0;
+  animation: encender 0.3s forwards, parpadeo 0.5s infinite alternate;
+  animation-delay: 2.4s, 2.7s; 
+}
+
+@keyframes encender {
+  from { opacity: 0; transform: translateX(-50%) scale(0.5); }
+  to   { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+@keyframes parpadeo {
+  from { transform: translateX(-50%) scale(1); opacity: 1; }
+  to   { transform: translateX(-50%) scale(1.2); opacity: 0.7; }
+}
+
+/* Botón */
+.boton-container {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.boton {
+  background: hotpink;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: background 0.3s ease;
+}
+
+.boton:hover {
+  background: deeppink;
+}
