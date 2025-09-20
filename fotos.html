@@ -10,29 +10,46 @@
       background-color: #ffe4f0; /* rosita claro */
       text-align: center;
       margin: 0;
-      padding: 50px;
+      padding: 30px;
     }
-    #galeria {
-      display: none; /* al inicio no se ven */
-      margin-top: 20px;
-    }
-    img {
-      width: 250px;
-      margin: 10px;
-      border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
+
     button {
       padding: 10px 20px;
-      font-size: 18px;
+      font-size: clamp(14px, 3vw, 18px);
       background-color: #ff66b2;
       color: white;
       border: none;
       border-radius: 8px;
       cursor: pointer;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     }
     button:hover {
       background-color: #e0559f;
+    }
+
+    /* Galería en grilla de 3 columnas fijas */
+    #galeria {
+      display: none; /* al inicio no se ven */
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* siempre 3 columnas */
+      gap: 10px;
+      justify-items: center;
+    }
+
+    img {
+      width: 100%;
+      max-width: 120px; /* tamaño ajustado para que entren 3 en celus chicos */
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* En pantallas grandes (PC), agrandamos las fotos */
+    @media (min-width: 768px) {
+      img {
+        max-width: 200px;
+      }
     }
   </style>
 </head>
@@ -56,12 +73,11 @@
     <img src="Imagenes/imagen14.jpeg" alt="foto 14"> 
     <img src="Imagenes/imagen15.jpeg" alt="foto 15"> 
     <img src="Imagenes/imagen16.jpeg" alt="foto 16"> 
-
   </div>
 
   <script>
     function mostrarFotos() {
-      document.getElementById("galeria").style.display = "block";
+      document.getElementById("galeria").style.display = "grid";
     }
   </script>
 </body>
